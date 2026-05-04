@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+            font-family:'Poppins', sans-serif;
+        }
+
+        body{
+            background:#0f172a;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        /* Background glow */
+        body::before,
+        body::after{
+            content:"";
+            position:fixed;
+            width:400px;
+            height:400px;
+            border-radius:50%;
+            filter:blur(120px);
+            z-index:-1;
+        }
+
+        body::before{
+            background:#3b82f6;
+            top:-100px;
+            left:-100px;
+            opacity:0.25;
+        }
+
+        body::after{
+            background:#facc15;
+            bottom:-100px;
+            right:-100px;
+            opacity:0.20;
+        }
+
+        /* Navbar */
+        nav{
+            position:fixed;
+            top:0;
+            width:100%;
+            padding:20px 10%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            background:rgba(255,255,255,0.05);
+            backdrop-filter:blur(12px);
+            z-index:100;
+        }
+
+        .logo{
+            font-size:28px;
+            font-weight:700;
+            color:#facc15;
+        }
+
+        nav ul{
+            display:flex;
+            list-style:none;
+            gap:30px;
+        }
+
+        nav ul li a{
+            text-decoration:none;
+            color:white;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#facc15;
+        }
+
+        section{
+            min-height:100vh;
+            padding:100px 10%;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+        }
+
+        /* Hero */
+        .hero h1{
+            font-size:70px;
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .hero span{
+            color:#facc15;
+        }
+
+        /* Typing Animation */
+        #typing{
+            font-size:22px;
+            color:#cbd5e1;
+            margin-bottom:30px;
+            min-height:35px;
+            border-right:3px solid #facc15;
+            white-space:nowrap;
+            overflow:hidden;
+            animation:blink 0.8s infinite;
+        }
+
+        @keyframes blink{
+            50%{
+                border-color:transparent;
+            }
+        }
+
+        .btn{
+            text-decoration:none;
+            background:linear-gradient(to right, #3b82f6, #facc15);
+            color:white;
+            padding:14px 35px;
+            border-radius:30px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            transform:scale(1.05);
+        }
+
+        h2{
+            font-size:45px;
+            margin-bottom:40px;
+            color:#facc15;
+        }
+
+        /* Glass Card */
+        .glass{
+            background:rgba(255,255,255,0.05);
+            padding:35px;
+            border-radius:20px;
+            backdrop-filter:blur(10px);
+            box-shadow:0 0 20px rgba(250,204,21,0.15);
+            max-width:900px;
+            text-align:center;
+        }
+
+        /* Skills */
+        .skills{
+            width:100%;
+            max-width:900px;
+        }
+
+        .skill{
+            margin:25px 0;
+        }
+
+        .skill p{
+            margin-bottom:10px;
+        }
+
+        .bar{
+            width:100%;
+            height:10px;
+            background:#1e293b;
+            border-radius:20px;
+            overflow:hidden;
+        }
+
+        .fill{
+            height:100%;
+            background:linear-gradient(to right, #3b82f6, #facc15);
+        }
+
+        /* Projects */
+        .projects{
+            display:grid;
+            grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+            gap:25px;
+            width:100%;
+        }
+
+        .card{
+            background:rgba(255,255,255,0.05);
+            padding:25px;
+            border-radius:20px;
+            transition:0.3s;
+            box-shadow:0 0 15px rgba(59,130,246,0.15);
+        }
+
+        .card:hover{
+            transform:translateY(-8px);
+        }
+
+        .card h3{
+            color:#facc15;
+            margin-bottom:15px;
+        }
+
+        footer{
+            text-align:center;
+            padding:20px;
+            color:#94a3b8;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">Portfolio</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home -->
+    <section class="hero" id="home">
+
+        <h1>
+            Hi, I'm <span>Meraj Sultana</span>
+        </h1>
+
+        <p id="typing"></p>
+
+        <a href="#projects" class="btn">
+            View Projects
+        </a>
+
+    </section>
+
+    <!-- About -->
+    <section id="about">
+
+        <h2>About Me</h2>
+
+        <div class="glass">
+             Passionate engineering student interested in web development, UI design and building real-world projects. 
+             I enjoy building real-world applications that solve practical problems. 
+            My project experience includes web development, healthcare systems, and educational platforms.I like to make attractive websites and enjoy doing it.
+
+        </div>
+
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+
+        <h2>My Skills</h2>
+
+        <div class="glass skills">
+
+            <div class="skill">
+                <p>Java</p>
+                <div class="bar">
+                    <div class="fill" style="width:60%"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>Advanced Java</p>
+                <div class="bar">
+                    <div class="fill" style="width:85%"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>HTML & CSS</p>
+                <div class="bar">
+                    <div class="fill" style="width:80%"></div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>Machine Learning</p>
+                <div class="bar">
+                    <div class="fill" style="width:65%"></div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+
+        <h2>My Projects</h2>
+
+        <div class="projects">
+
+            <div class="card">
+                <h3>Student Management System</h3>
+                <p>Java based student record management system.</p>
+            </div>
+
+            <div class="card">
+                <h3>Digital Wallet System</h3>
+                <p>Wallet app with transaction and balance features.</p>
+            </div>
+
+            <div class="card">
+                <h3>Health FitPro</h3>
+                <p>Health and fitness tracking mini project.</p>
+            </div>
+
+            <div class="card">
+                <h3>AI Stress Burnout Prediction</h3>
+                <p>AI based stress prediction with recommendations.</p>
+            </div>
+
+            <div class="card">
+                <h3>Simple Calculator</h3>
+                <p>Basic calculator project.</p>
+            </div>
+
+            <div class="card">
+                <h3>Quick Learn</h3>
+                <p>Aptitude learning platform.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 My Portfolio
+    </footer>
+
+    <script>
+
+        const text = "Engineering Student ";
+        let i = 0;
+
+        function typeEffect(){
+            if(i < text.length){
+                document.getElementById("typing").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(typeEffect, 80);
+            }
+        }
+
+        typeEffect();
+
+    </script>
+
+</body>
+</html>
